@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVisify: tailor your Word resume to any job, keep your layout</title>
+  <meta name="description" content="Upload your Word resume, paste the job description, tap only the skills you really know and check every changed line. Your design stays exactly as it is. Free to try.">
+  <link rel="canonical" href="https://ravitejhegde.github.io/cvisify/">
+  <meta name="theme-color" content="#E9EDF5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1630" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CVisify">
+  <meta property="og:title" content="CVisify: same resume, smarter words">
+  <meta property="og:description" content="Tailor your Word resume to one job description. You choose every change; your layout stays yours.">
+  <meta property="og:url" content="https://ravitejhegde.github.io/cvisify/">
+  <meta property="og:image" content="https://ravitejhegde.github.io/cvisify/assets/img/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CVisify", "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web", "url": "https://www.cvisify.com/", "description": "Tailors a Word resume to a job description while keeping its layout.",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "description": "Free samples; paid plans for more"},
+   "author": {"@type": "Person", "name": "Ravitej Hegde", "url": "https://github.com/Ravitejhegde"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="https://www.cvisify.com/" aria-label="CVisify home page">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
+        <span>CVisify</span>
+      </a>
+      <nav class="nav" aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#never">What it never does</a>
+        <a href="#built">How it is built</a>
+      </nav>
+      <a class="btn btn-small" href="https://www.cvisify.com/">Open CVisify</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ hero: the promise, and a working example of it -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Same resume.<br>Smarter words.</h1>
+        <p class="lead">
+          CVisify tailors your Word resume to one job description. You choose the skills you really have, check every line it
+          changes, and download a resume that still looks exactly like yours.
+        </p>
+        <div class="actions">
+          <a class="btn btn-main" href="https://www.cvisify.com/">Try it free</a>
+          <a class="btn btn-quiet" href="https://github.com/Ravitejhegde/ResumeOptimizer_version_2">See the code</a>
+        </div>
+        <p class="fineprint">5 free tries with no account, 10 more with a free account. Upload .docx, download Word or PDF.</p>
+      </div>
+
+      <div class="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" class="visually-hidden">Example: adding a skill you know</h2>
+        <article class="paper" aria-label="Example resume">
+          <p class="p-name">Asha Kumar</p>
+          <p class="p-role">Data Analyst</p>
+          <p class="p-head">Skills</p>
+          <p class="p-line"><b>Programming:</b> Python, SQL</p>
+          <p class="p-line"><b>Data and analysis:</b> pandas, NumPy, Excel</p>
+          <p class="p-line" data-line="viz"><b>Visualisation:</b> Matplotlib<span class="add" data-skill="powerbi" hidden>, Power BI</span><span class="add" data-skill="tableau" hidden>, Tableau</span></p>
+          <p class="p-line" data-line="methods"><b>Methods:</b> data cleaning, reporting<span class="add" data-skill="ab" hidden>, A/B testing</span></p>
+          <p class="p-head">Experience</p>
+          <p class="p-line"><b>Junior Data Analyst, Northwind Traders</b></p>
+          <p class="p-line p-bullet">Built weekly sales reports in Excel and Python for 40 stores.</p>
+        </article>
+
+        <div class="picker">
+          <p class="picker-q">The job also asks for these. Tap only what you could talk about in an interview:</p>
+          <div class="chips" role="group" aria-label="Skills the job asks for">
+            <button type="button" class="chip" data-skill="powerbi" data-gain="12" aria-pressed="false">Power BI</button>
+            <button type="button" class="chip" data-skill="tableau" data-gain="11" aria-pressed="false">Tableau</button>
+            <button type="button" class="chip" data-skill="ab" data-gain="11" aria-pressed="false">A/B testing</button>
+          </div>
+          <div class="meter">
+            <span class="meter-label">Job match</span>
+            <span class="meter-num" aria-live="polite"><span id="score">44</span>%</span>
+            <span class="meter-bar" aria-hidden="true"><span id="bar"></span></span>
+          </div>
+          <p class="demo-note">An example on this page. In CVisify it is your own resume and the real job description.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ the four real steps of the app -->
+    <section id="how" class="band" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Upload</h3>
+            <p>Add your resume as a Word file and paste the job description.</p>
+          </li>
+          <li>
+            <h3>Skills</h3>
+            <p>See which skills the job asks for that your resume does not show yet. Tap the ones you really have.</p>
+          </li>
+          <li>
+            <h3>Projects</h3>
+            <p>Choose whether the skills you confirmed also appear in your projects.</p>
+          </li>
+          <li>
+            <h3>Review</h3>
+            <p>Every changed line is marked in green. Switch a change off or edit it yourself, then download Word or PDF.</p>
+          </li>
+        </ol>
+        <figure class="shot shot-wide">
+          <img src="assets/img/studio.webp" width="1440" height="900" loading="lazy"
+               alt="The CVisify studio: the resume on the left with changed lines marked in green, the job match going from 44% to 67%, and the skill choices on the right.">
+          <figcaption>The studio with the example resume: two skills chosen, the job match up from 44% to 67%, each change marked.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================ promises -->
+    <section id="never" class="wrap promises" aria-labelledby="never-title">
+      <h2 id="never-title">What CVisify never does</h2>
+      <dl class="rules">
+        <div>
+          <dt>Adds a skill you did not choose</dt>
+          <dd>Only the skills you tap go in. The rest stay listed as missing, so you know what to learn next.</dd>
+        </div>
+        <div>
+          <dt>Changes your design</dt>
+          <dd>Fonts, spacing, columns and colours stay as you made them. Only the words on the lines you approve change.</dd>
+        </div>
+        <div>
+          <dt>Sends your resume to an AI company</dt>
+          <dd>The work happens on CVisify's own server in India, with no third-party AI service.</dd>
+        </div>
+        <div>
+          <dt>Keeps your files</dt>
+          <dd>Uploads are deleted within 6 hours, unless you choose to save one resume to your account. You can download or delete your data at any time.</dd>
+        </div>
+        <div>
+          <dt>Flatters your score</dt>
+          <dd>The job match counts what the job asks for. Anything still missing is shown plainly.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ============================================================ more of the product -->
+    <section class="band" aria-labelledby="more-title">
+      <div class="wrap">
+        <h2 id="more-title">Applying to many jobs</h2>
+        <div class="gallery">
+          <figure class="shot g-main">
+            <img src="assets/img/history.webp" width="1440" height="900" loading="lazy"
+                 alt="Resume history: each tailored resume with company, role, match gain, application status and notes.">
+            <figcaption>Resume history and application tracker: every job you tailored for, its status and your notes (Pro plans).</figcaption>
+          </figure>
+          <figure class="shot g-side">
+            <img src="assets/img/review.webp" width="1440" height="900" loading="lazy"
+                 alt="The review step: each change listed with the old and new text and a switch to keep or drop it.">
+            <figcaption>Review: the old and new text side by side, with a switch for each change.</figcaption>
+          </figure>
+          <figure class="shot g-phone">
+            <img src="assets/img/phone_studio.webp" width="780" height="1688" loading="lazy"
+                 alt="CVisify on a phone: the skills step with the skills already on the resume and the ones the job asks for.">
+            <figcaption>Works on a phone.</figcaption>
+          </figure>
+          <figure class="shot g-side2">
+            <img src="assets/img/account.webp" width="1440" height="900" loading="lazy"
+                 alt="Account and privacy page: what is kept and for how long, download my data, and delete my account.">
+            <figcaption>Your data, your choice: download a copy or delete your account yourself.</figcaption>
+          </figure>
+        </div>
+        <p class="aside">Also in CVisify: a matching cover letter, e-mail and LinkedIn note, a saved resume for next time, and a dark theme.
+          Some features are part of the paid plans: see <a href="https://www.cvisify.com/pricing/">pricing</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ for developers visiting GitHub -->
+    <section id="built" class="wrap built" aria-labelledby="built-title">
+      <div class="built-copy">
+        <h2 id="built-title">How it is built</h2>
+        <p>
+          CVisify is designed, built and run by one developer. The hard part is the Word file: CVisify edits the document line by
+          line and checks the result before saving. If a change would move anything in the layout, it refuses and leaves the line
+          as it was.
+        </p>
+        <ul class="facts">
+          <li><strong>Backend:</strong> FastAPI on Python 3.12, PostgreSQL 16, Gotenberg for PDF, Caddy for HTTPS, all in Docker on a server in India.</li>
+          <li><strong>Frontend:</strong> React, Vite and TypeScript on Cloudflare Pages.</li>
+          <li><strong>Skill knowledge:</strong> its own skill and job-title knowledge, built into the app. No third-party AI calls.</li>
+          <li><strong>Payments and e-mail:</strong> Razorpay (UPI AutoPay and cards) and Brevo.</li>
+          <li><strong>Quality:</strong> more than 1,280 automated backend tests, and new screens checked in a real browser.</li>
+        </ul>
+        <a class="btn btn-quiet" href="https://github.com/Ravitejhegde/ResumeOptimizer_version_2">Read the code on GitHub</a>
+      </div>
+      <figure class="flow" aria-labelledby="flow-cap">
+        <ol class="flow-list">
+          <li><span>Your browser</span><small>www.cvisify.com, Cloudflare Pages</small></li>
+          <li><span>Caddy</span><small>api.cvisify.com, HTTPS</small></li>
+          <li><span>FastAPI</span><small>analyse, plan, write the .docx</small></li>
+          <li class="flow-pair"><span>PostgreSQL</span><span>Gotenberg</span><small>accounts and plans; PDF</small></li>
+        </ol>
+        <figcaption id="flow-cap">One request, from your browser to the server in India.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ last call -->
+    <section class="close wrap" aria-labelledby="close-title">
+      <h2 id="close-title">Try it with your own resume</h2>
+      <p>Free to start, no card needed. Paid plans add more optimizations and resume history.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://www.cvisify.com/">Open CVisify</a>
+        <a class="btn btn-quiet" href="https://www.cvisify.com/pricing/">See pricing</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Made in India by <a href="https://github.com/Ravitejhegde">Ravitej Hegde</a>. This is CVisify's page on GitHub; the product is at <a href="https://www.cvisify.com/">www.cvisify.com</a>.</p>
+      <nav aria-label="Legal">
+        <a href="https://www.cvisify.com/privacy/">Privacy</a>
+        <a href="https://www.cvisify.com/terms/">Terms</a>
+        <a href="https://www.cvisify.com/contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

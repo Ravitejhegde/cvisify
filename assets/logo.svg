@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CVisify logo">
+  <defs>
+    <linearGradient id="ro-page" x1="8" y1="6" x2="44" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cfe6fb"/>
+      <stop offset="1" stop-color="#8fc2ef"/>
+    </linearGradient>
+    <linearGradient id="ro-arrow" x1="14" y1="48" x2="44" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <!-- page with a folded corner -->
+  <path d="M20 6h20a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V18Z" fill="url(#ro-page)" fill-opacity=".38" stroke="url(#ro-page)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M8 18h8a4 4 0 0 0 4-4V6Z" fill="#8fc2ef" fill-opacity=".75"/>
+  <!-- rising arrow -->
+  <path d="M15 47 24 37l4.5 4L37 28.8" stroke="url(#ro-arrow)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.5 41 36.5 49" stroke="url(#ro-arrow)" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M46 15.5 41.6 31.2 32.6 24.6Z" fill="#14b8a6" stroke="#14b8a6" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- sparkles -->
+  <path d="M52 5c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Z" fill="#14b8a6"/>
+  <path d="M55 26c.4 2.700 1.300 3.600 4 4-2.700.4-3.600 1.300-4 4-.4-2.700-1.300-3.600-4-4 2.700-.4 3.600-1.300 4-4Z" fill="#5eead4"/>
+</svg>
